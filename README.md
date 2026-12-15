@@ -1,12 +1,18 @@
 # Anchor Audit Toolkit
 
+Shift the origins of two diagrams and watch a tie break even as every interval keeps the same lifetime.
+
+**[YouTube tutorial](https://youtu.be/FLhaqN04uEo)** · **[Educational companion (PDF)](https://github.com/patrickiben/contact-map-anchor-audit/blob/main/education/COMPANION.pdf)** · [Interactive demo](https://patrickiben.github.io/patrickiben/studies/contact/) · [Chapters and transcript](https://patrickiben.github.io/patrickiben/studies/contact/transcript.html)
+
+<a href="https://youtu.be/FLhaqN04uEo"><img src="https://raw.githubusercontent.com/patrickiben/patrickiben/f41bb95ceaf617689c6065fbbe698aeb86ec2109/docs/studies/contact/cover.png" width="448" alt="Watch Contact-Map Anchor Audit: Sharper Rankings, Same Interval Lifetimes"></a>
+
 **Inspect how a declared change of diagram origin changes distances, ties and rankings.** This repository combines a reusable Python auditor, a local browser lab and a source-linked educational companion.
 
 Mean centering can translate persistence intervals without changing their lifetimes. If reference and alternate diagrams translate by different amounts, their bottleneck distance can still change. A tied ranking may then become unique. The toolkit makes that mechanism inspectable and distinguishes a more decisive ranking from evidence of better clinical discrimination.
 
 **Manuscript:** *Auditing preprocessing-sensitive allele rankings in predicted chromatin contact maps*. Submitted to **BMC Bioinformatics** on **29 October 2026**; at Technical Check as of that date. The earlier AlphaGenome audit received editorial desk decisions for journal fit; its preprint and archived data remain separate versioned records.
 
-[Latest manuscript](research/manuscript.pdf) · [Code and toolkit](https://github.com/patrickiben/contact-map-anchor-audit) · [Live demo](https://patrickiben.github.io/contact-map-anchor-audit/) · [Study guide PDF](education/STUDY_GUIDE.pdf) · [Complete companion PDF](education/COMPANION.pdf) · [Manuscript → code → demo map](https://github.com/patrickiben/patrickiben/blob/main/RESEARCH_MAP.md)
+[Latest manuscript](research/manuscript.pdf) · [Code and toolkit](https://github.com/patrickiben/contact-map-anchor-audit) · [Live demo](https://patrickiben.github.io/contact-map-anchor-audit/) · [Study guide PDF](education/STUDY_GUIDE.pdf) · [Manuscript → code → demo map](https://github.com/patrickiben/patrickiben/blob/main/RESEARCH_MAP.md)
 
 ## Choose a starting point
 

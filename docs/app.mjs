@@ -59,6 +59,7 @@ function render(){
     setStatus(`The requested view could not be evaluated safely: ${error.message} The native endpoint is shown where possible.`,true);
   }
 }
+let legendSite, diagnosticsReport;
 function renderView(){
   if(!state.site||!state.report)return;
   const scores=atLambda();const top=members(scores);const native=state.report.rankings.native;const currentCredit=credit(top);const nativeCredit=state.report.credits?.native??credit(native);
@@ -77,11 +78,23 @@ function renderView(){
     return `<tr><td><span class="allele-marker" style="background:${COLORS[i%COLORS.length]}"></span>${escape(a.id)}${state.site.selected===a.id?'<span class="selected-marker">selected label</span>':''}</td><td>${escape(fmt(a.delta))}</td><td>${escape(fmt(a.native))}</td><td><strong>${escape(fmt(current))}</strong></td><td>${escape(fmt(a.centered))}</td><td>${isTop?'<span class="top-marker">'+(top.length>1?'Shared top':'Unique top')+'</span>':'—'}</td></tr>`;
   }).join('');
   const r=state.report.rankings;
-  $('decision-note').innerHTML=`<p><strong>At the centered endpoint (λ = 1):</strong> native-diagram bounds leave ${escape(words(r.possible_centered))} as possible top members. ${r.guaranteed_unique_centered.length?`They identify ${escape(words(r.guaranteed_unique_centered))} as the unique leader.`:'They do not identify a unique leader.'}</p><p><strong>Across the whole path:</strong> ${r.native_margin_leaders.length?`${escape(words(r.native_margin_leaders))} passes the native-margin check.`:'No alternate passes the simple native-margin check.'} These numerical bounds use the declared allowance; a floating-point check is not a formal arithmetic certificate.</p><details class="numerical-details"><summary>Numerical scope &amp; diagnostics</summary><ul>${(state.report.warnings||[]).map(w=>`<li>${escape(w)}</li>`).join('')}${informative.length!==state.report.alternatives.length?'<li>The saturation badge excludes zero shifts and shifts no larger than twice the numerical allowance.</li>':''}</ul></details>`;
+  // Moving the slider must not close the diagnostics for this report.
+  if(diagnosticsReport!==state.report){
+    $('decision-note').innerHTML=`<p><strong>At the centered endpoint (λ = 1):</strong> native-diagram bounds leave ${escape(words(r.possible_centered))} as possible top members. ${r.guaranteed_unique_centered.length?`They identify ${escape(words(r.guaranteed_unique_centered))} as the unique leader.`:'They do not identify a unique leader.'}</p><p><strong>Across the whole path:</strong> ${r.native_margin_leaders.length?`${escape(words(r.native_margin_leaders))} passes the native-margin check.`:'No alternate passes the simple native-margin check.'} These numerical bounds use the declared allowance; a floating-point check is not a formal arithmetic certificate.</p><details class="numerical-details"><summary>Numerical scope &amp; diagnostics</summary><ul>${(state.report.warnings||[]).map(w=>`<li>${escape(w)}</li>`).join('')}${informative.length!==state.report.alternatives.length?'<li>The saturation badge excludes zero shifts and shifts no larger than twice the numerical allowance.</li>':''}</ul></details>`;
+    diagnosticsReport=state.report;
+  }
   $('interpretation').textContent=state.custom?'A unique top score does not establish a biologically correct choice. This audit checks the supplied diagrams and shifts, not the quality of their source data.':'A more decisive ranking does not establish better clinical discrimination. Every example here is synthetic; its selected label is illustrative.';
   drawDistance(scores);drawDiagram();
-  $('curve-legend').innerHTML=state.site.alternates.map((a,i)=>`<button type="button" class="curve-key" data-allele="${escape(a.id)}" aria-pressed="${a.id===state.inspected}"><span style="background:${COLORS[i%COLORS.length]}"></span>${escape(a.id)}</button>`).join('');
-  $('curve-legend').querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{state.inspected=b.dataset.allele;$('inspected-allele').value=state.inspected;render();}));
+  // Keep the active button mounted so keyboard focus survives a redraw.
+  if(legendSite!==state.site){
+    $('curve-legend').innerHTML=state.site.alternates.map((a,i)=>`<button type="button" class="curve-key" data-allele="${escape(a.id)}" aria-pressed="${a.id===state.inspected}"><span style="background:${COLORS[i%COLORS.length]}"></span>${escape(a.id)}</button>`).join('');
+    $('curve-legend').querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{state.inspected=b.dataset.allele;$('inspected-allele').value=state.inspected;render();}));
+    legendSite=state.site;
+  }else{
+    for(const button of $('curve-legend').querySelectorAll('button')){
+      button.setAttribute('aria-pressed',String(button.dataset.allele===state.inspected));
+    }
+  }
 }
 function ticks(min,max,count=4){
   const span=max-min;if(!(span>0))return [min];
